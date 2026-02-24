@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Talent G | Official Website</title>
+<meta name="description" content="Official website of Talent G – Afrobeats artist. Music, biography, visuals, tickets.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI,sans-serif}
+body{background:#0b0b0b;color:#fff;overflow-x:hidden}
+
+/* THREE DOT MENU */
+.menu-btn{
+  position:fixed;
+  top:20px;
+  right:20px;
+  font-size:28px;
+  cursor:pointer;
+  z-index:2000;
+}
+.menu{
+  position:fixed;
+  top:0;
+  right:-100%;
+  width:260px;
+  height:100vh;
+  background:rgba(17,17,17,0.75);
+  backdrop-filter:blur(12px);
+  padding:60px 20px;
+  transition:.5s ease;
+  z-index:1500;
+}
+.menu a{
+  display:block;
+  margin:20px 0;
+  color:#fff;
+  text-decoration:none;
+  font-size:1.1rem;
+}
+.menu a:hover{color:#f39c12}
+.menu.active{right:0}
+
+/* HERO */
+.hero{
+  position:relative;
+  height:55vh;
+  min-height:380px;
+  overflow:hidden;
+}
+.hero video{
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transform:translate(-50%,-50%);
+}
+.hero::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.9));
+  z-index:1;
+}
+.hero-content{
+  position:relative;
+  z-index:2;
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+.hero h1{
+  font-size:3rem;
+  letter-spacing:3px;
+}
+.hero p{
+  margin-top:15px;
+  font-size:1.3rem;
+  color:#f39c12;
+  min-height:30px;
+}
+.typewriter{
+  border-right:2px solid #f39c12;
+  padding-right:5px;
+}
+
+/* STRONG ANIMATED BACKGROUND */
+.particles{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(243,156,18,.25), transparent 40%),
+    radial-gradient(circle at 70% 60%, rgba(255,255,255,.1), transparent 40%),
+    radial-gradient(circle at 40% 80%, rgba(243,156,18,.15), transparent 40%);
+  animation:floatBg 18s infinite alternate ease-in-out;
+}
+@keyframes floatBg{
+  0%{transform:translateY(0)}
+  100%{transform:translateY(-60px)}
+}
+
+/* SECTIONS */
+section{
+  padding:90px 10%;
+  opacity:0;
+  transform:translateY(50px);
+  transition:1s ease;
+}
+section.show{
+  opacity:1;
+  transform:translateY(0);
+}
+h2{
+  margin-bottom:20px;
+  font-size:2.2rem;
+  border-left:5px solid #f39c12;
+  padding-left:10px;
+}
+
+/* BIO */
+.bio p{
+  max-width:900px;
+  line-height:1.9;
+  opacity:.9;
+  margin-bottom:20px;
+}
+
+/* STREAM LINKS */
+.platforms{
+  display:flex;
+  flex-wrap:wrap;
+  gap:15px;
+  margin-bottom:20px;
+}
+.platforms a{
+  padding:12px 22px;
+  background:#141414;
+  border-radius:30px;
+  text-decoration:none;
+  color:#fff;
+}
+.platforms a:hover{background:#f39c12;color:#000}
+
+/* AUDIO */
+.audio-embed iframe{
+  width:100%;
+  border:none;
+  border-radius:10px;
+  margin-bottom:20px;
+}
+
+/* GALLERY */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+.gallery-item img{
+  width:100%;
+  height:300px;
+  object-fit:cover;
+  border-radius:10px;
+  transition:.4s;
+}
+.gallery-item img:hover{transform:scale(1.05)}
+.gallery-description{
+  text-align:center;
+  margin-top:5px;
+  color:#f39c12;
+  font-weight:bold;
+}
+
+/* YOUTUBE */
+.youtube-gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:20px;
+}
+.youtube-gallery img{
+  width:100%;
+  border-radius:10px;
+  cursor:pointer;
+  transition:.3s;
+}
+.youtube-gallery img:hover{transform:scale(1.05)}
+
+/* CARDS */
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+.card{
+  background:#141414;
+  padding:20px;
+  border-radius:10px;
+}
+
+/* TICKETS */
+input,select,button{
+  width:100%;
+  padding:12px;
+  margin-top:10px;
+  border-radius:5px;
+  border:none;
+}
+button{
+  background:#f39c12;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+footer{
+  background:#000;
+  padding:30px;
+  text-align:center;
+  opacity:.7;
+}
+
+/* MODAL */
+.modal{
+  display:none;
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  background:rgba(0,0,0,0.95);
+  justify-content:center;
+  align-items:center;
+  z-index:3000;
+}
+.modal iframe{
+  width:90%;
+  max-width:800px;
+  height:450px;
+  border:none;
+  border-radius:10px;
+}
+.modal .close{
+  position:absolute;
+  top:20px;
+  right:30px;
+  font-size:30px;
+  cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="particles"></div>
+
+<div class="menu-btn" onclick="toggleMenu()">⋮</div>
+<div class="menu" id="menu">
+  <a href="#bio" onclick="toggleMenu()">Biography</a>
+  <a href="#music" onclick="toggleMenu()">Music</a>
+  <a href="#gallery" onclick="toggleMenu()">Gallery</a>
+  <a href="#youtube" onclick="toggleMenu()">Videos</a>
+  <a href="#shows" onclick="toggleMenu()">Shows</a>
+  <a href="#tickets" onclick="toggleMenu()">Tickets</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+</div>
+
+<div class="hero">
+  <video autoplay muted loop playsinline>
+    <source src="hero-video.mp4" type="video/mp4">
+  </video>
+  <div class="hero-content">
+    <div>
+      <h1>TALENT G ❤️</h1>
+      <p class="typewriter" id="typewriter"></p>
+    </div>
+  </div>
+</div>
+
+<section id="bio">
+<h2>Biography</h2>
+<p>TALENT G is a Nigerian Afrobeats artist blending culture and storytelling into modern sound.</p>
+<p>Every song reflects growth, resilience, and passion for the African music movement.</p>
+</section>
+
+<section id="music">
+<h2>Listen</h2>
+<div class="platforms">
+  <a href="#">Spotify</a>
+  <a href="#">Apple Music</a>
+  <a href="#">YouTube</a>
+  <a href="https://audiomack.com/osikpagodstimearinze" target="_blank">Audiomack</a>
+</div>
+
+<div class="audio-embed">
+  <iframe src="https://www.audiomack.com/embed/song/osikpagodstimearinze/billing-talentg-kellyg" allow="autoplay"></iframe>
+</div>
+</section>
+
+<section id="gallery">
+<h2>Gallery</h2>
+<div class="gallery">
+  <div class="gallery-item">
+    <img src="https://images.unsplash.com/photo-1518972559570-7cc1309f3229">
+    <p class="gallery-description">Live Performance</p>
+  </div>
+  <div class="gallery-item">
+    <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063">
+    <p class="gallery-description">Studio Session</p>
+  </div>
+  <div class="gallery-item">
+    <img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a">
+    <p class="gallery-description">Backstage Energy</p>
+  </div>
+</div>
+</section>
+
+<section id="youtube">
+<h2>Videos</h2>
+<div class="youtube-gallery">
+  <img src="https://img.youtube.com/vi/JRF_sdTXpGw/hqdefault.jpg" onclick="openModal('JRF_sdTXpGw')">
+  <img src="https://img.youtube.com/vi/-rpwt9PUVnY/hqdefault.jpg" onclick="openModal('-rpwt9PUVnY')">
+</div>
+</section>
+
+<section id="shows">
+<h2>Upcoming Shows</h2>
+<div class="cards">
+  <div class="card">Lagos Live Concert · March 30</div>
+  <div class="card">Abuja Music Fest · April 12</div>
+</div>
+</section>
+
+<section id="tickets">
+<h2>Book Tickets</h2>
+<div class="card">
+  <select id="type">
+    <option value="5000">Regular – ₦5,000</option>
+    <option value="15000">VIP – ₦15,000</option>
+  </select>
+  <input type="number" id="qty" value="1" min="1">
+  <p id="total">Total: ₦5,000</p>
+  <button onclick="calc()">Book (Demo)</button>
+</div>
+</section>
+
+<section id="contact">
+<h2>Contact</h2>
+<p>Email: booking@artistname.com</p>
+</section>
+
+<footer>© 2026 TALENT G</footer>
+
+<div class="modal" id="videoModal">
+  <span class="close" onclick="closeModal()">&times;</span>
+  <iframe id="modalIframe" allow="autoplay; fullscreen"></iframe>
+</div>
+
+<script>
+function toggleMenu(){document.getElementById("menu").classList.toggle("active");}
+
+const sections=document.querySelectorAll("section");
+function reveal(){
+  sections.forEach(sec=>{
+    if(sec.getBoundingClientRect().top<window.innerHeight-100){
+      sec.classList.add("show");
+    }
+  });
+}
+window.addEventListener("scroll",reveal);
+reveal();
+
+const type=document.getElementById("type");
+const qty=document.getElementById("qty");
+const total=document.getElementById("total");
+function calc(){total.innerText="Total: ₦"+(type.value*qty.value);}
+type.onchange=calc;qty.oninput=calc;
+
+document.addEventListener("DOMContentLoaded",function(){
+  const texts=["Afrobeats Artist","Storyteller","Performer"];
+  const el=document.getElementById("typewriter");
+  let i=0,j=0,del=false;
+  function typing(){
+    let current=texts[i];
+    if(!del){
+      el.textContent=current.substring(0,j++);
+      if(j>current.length){del=true;setTimeout(typing,1500);return;}
+    }else{
+      el.textContent=current.substring(0,j--);
+      if(j==0){del=false;i=(i+1)%texts.length;}
+    }
+    setTimeout(typing,del?60:100);
+  }
+  typing();
+});
+
+function openModal(id){
+  document.getElementById("modalIframe").src="https://www.youtube.com/embed/"+id+"?autoplay=1";
+  document.getElementById("videoModal").style.display="flex";
+}
+function closeModal(){
+  document.getElementById("videoModal").style.display="none";
+  document.getElementById("modalIframe").src="";
+}
+</script>
+
+</body>
+</html>
